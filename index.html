@@ -390,6 +390,29 @@ table.cmp td{font-weight:650}table.cmp th{width:36%}
  .quicknav a i{font-style:normal}.quicknav a span{display:block;color:var(--gold-light);font-size:1rem;line-height:1;margin-bottom:4px}
  .toast{bottom:86px}
 }
+
+/* rankings + picks email (2027-01-01) */
+.rank-tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:thin}
+.rank-tabs button{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#0D1521;color:var(--paper);font-weight:700;cursor:pointer}
+.rank-tabs button.on{background:var(--gold);color:#171106;border-color:var(--gold)}
+.champ-card{display:flex;gap:18px;align-items:center;background:linear-gradient(155deg,#16263f,#0C1626);border:2px solid var(--gold);border-radius:18px;padding:22px;margin-bottom:14px}
+.champ-ava,.rank-ava{flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;background:radial-gradient(circle at 35% 30%,#1d3a5f,#0F1E33);border:2px solid var(--gold);color:var(--gold-light)}
+.champ-ava{width:92px;height:92px;font-size:1.7rem}
+.champ-card h3{font-size:clamp(1.5rem,4vw,2.2rem);margin:4px 0;text-transform:none;letter-spacing:0}
+.rank-list{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rank-row{display:grid;grid-template-columns:44px 48px 1fr auto;gap:12px;align-items:center;padding:11px 16px;background:#0D1521;border-bottom:1px solid var(--line)}
+.rank-row:last-child{border-bottom:0}
+.rank-row:nth-child(even){background:#0B1320}
+.rank-pos{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--gold-light);font-size:1.05rem;text-align:center}
+.rank-ava{width:42px;height:42px;font-size:.8rem;border-width:1px}
+.rank-name{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.rank-move{font-family:"JetBrains Mono",monospace;font-size:.82rem;white-space:nowrap}
+.rank-move.up{color:var(--cyan)} .rank-move.down{color:#E08A8A} .rank-move.flat{color:var(--steel)}
+@media(max-width:560px){.champ-card{padding:18px}.champ-ava{width:72px;height:72px}.rank-row{grid-template-columns:36px 42px 1fr auto;padding:10px 12px;gap:9px}}
+.pick-email{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.pick-email input[type=email]{width:100%;min-height:48px;margin:8px 0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0A0E14;color:var(--paper);font-size:1rem}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:#C9CDD6;margin:10px 0}
+.consent input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -403,6 +426,7 @@ table.cmp td{font-weight:650}table.cmp th{width:36%}
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
     <nav class="links" id="navLinks">
       <a href="#news" data-en="News" data-pt="Notícias">News</a>
+      <a href="#rankings" data-en="Rankings" data-pt="Rankings">Rankings</a>
       <a href="#fights" data-en="Fights" data-pt="Confrontos">Fights</a>
       <a href="#calendar" data-en="Calendar" data-pt="Calendário">Calendar</a>
       <a href="#method" data-en="Method" data-pt="Método">Method</a>
@@ -469,10 +493,10 @@ data-pt="Cada item abaixo vem do nosso monitoramento diário, com fonte e data. 
 <div class="rank-watch">
   <article class="rank-card">
     <div class="kicker" data-en="Ranking watch · Lightweight" data-pt="Olho no ranking · Peso-leve">Ranking watch · Lightweight</div>
-    <div class="rank-big">#4</div>
+    <div class="rank-big">#3</div>
     <h3>Diego Lopes</h3>
-    <p data-en="Corrected position after the BMF belt was briefly treated as a divisional title. Behind Topuria, Tsarukyan and Holloway — a reminder that a ranking is only as good as its method." data-pt="Posição corrigida depois que o cinturão BMF foi tratado brevemente como título da categoria. Atrás de Topuria, Tsarukyan e Holloway — lembrete de que ranking só vale pelo método.">Corrected position after the BMF belt was briefly treated as a divisional title. Behind Topuria, Tsarukyan and Holloway — a reminder that a ranking is only as good as its method.</p>
-    <div class="source" data-en="Source: MMA Fighting, Dec 17, 2026" data-pt="Fonte: MMA Fighting, 17/12/2026">Source: MMA Fighting, Dec 17, 2026</div>
+    <p data-en="In the official UFC lightweight ranking snapshot of Jan 1, 2027, Diego Lopes is No. 3, behind champion Justin Gaethje, Ilia Topuria and Arman Tsarukyan. Full 11-division rankings below." data-pt="No retrato oficial do ranking leve do UFC de 01/01/2027, Diego Lopes é o nº 3, atrás do campeão Justin Gaethje, Ilia Topuria e Arman Tsarukyan. Rankings completos das 11 divisões abaixo.">Corrected position after the BMF belt was briefly treated as a divisional title. Behind Topuria, Tsarukyan and Holloway — a reminder that a ranking is only as good as its method.</p>
+    <div class="source" data-en="Source: UFC official rankings, snapshot Jan 1, 2027" data-pt="Fonte: rankings oficiais do UFC, retrato de 01/01/2027">Source: MMA Fighting, Dec 17, 2026</div>
   </article>
   <article class="rank-card">
     <div class="kicker" data-en="January title map" data-pt="Mapa de cinturões de janeiro">January title map</div>
@@ -481,10 +505,22 @@ data-pt="Cada item abaixo vem do nosso monitoramento diário, com fonte e data. 
       <div class="division"><b data-en="Interim welterweight" data-pt="Meio-médio interino">Interim welterweight</b><span>Prates vs. Morales · Jan 30</span></div>
       <div class="division"><b data-en="Main events" data-pt="Main events">Main events</b><span>Jan 16 · Jan 23</span></div>
     </div>
-    <p class="note" data-en="Only sourced positions already in our monitoring log are shown. No full ranking is invented here." data-pt="Só mostramos posições com fonte já registradas no nosso monitoramento. Nenhum ranking completo é inventado aqui.">Only sourced positions already in our monitoring log are shown. No full ranking is invented here.</p>
+    <p class="note" data-en="Full rankings for all 11 divisions are in the Rankings section below, from the official UFC snapshot." data-pt="Os rankings completos das 11 divisões estão na seção Rankings abaixo, do retrato oficial do UFC.">Only sourced positions already in our monitoring log are shown. No full ranking is invented here.</p>
   </article>
 </div>
 
+  </div>
+</section>
+
+
+<section id="rankings">
+  <div class="wrap">
+<div class="kicker" data-en="Official rankings · Snapshot Jan 1, 2027" data-pt="Rankings oficiais · Retrato de 01/01/2027">Official rankings · Snapshot Jan 1, 2027</div>
+<h2 data-en="11 divisions, <em>champion + top 15</em>" data-pt="11 divisões, <em>campeão + top 15</em>">11 divisions, <em>champion + top 15</em></h2>
+<p class="lede" data-en="Positions and movement arrows transcribed from the official UFC rankings page, accessed Jan 1, 2027. ▲ up, ▼ down, NR newly ranked, — unchanged. Fighter photos are not copied: initials avatars are original Strategos art. Rankings change after events — always check the official source." data-pt="Posições e setas de movimento transcritas da página oficial de rankings do UFC, acessada em 01/01/2027. ▲ subiu, ▼ caiu, NR entrou no ranking, — sem mudança. Fotos de lutadores não são copiadas: os avatares de iniciais são arte original Strategos. Rankings mudam após os eventos — confira sempre a fonte oficial.">Positions and movement arrows transcribed from the official UFC rankings page, accessed Jan 1, 2027. ▲ up, ▼ down, NR newly ranked, — unchanged. Fighter photos are not copied: initials avatars are original Strategos art. Rankings change after events — always check the official source.</p>
+<div class="rank-tabs" id="rankTabs" role="tablist" aria-label="Divisions"></div>
+<div id="rankPanel"></div>
+<p class="note" style="margin-top:14px"><span data-en="Source:" data-pt="Fonte:">Source:</span> <a href="https://www.ufc.com/rankings" target="_blank" rel="noopener">UFC — Official Rankings</a> · <span data-en="snapshot Jan 1, 2027" data-pt="retrato de 01/01/2027">snapshot Jan 1, 2027</span></p>
   </div>
 </section>
 
@@ -645,14 +681,27 @@ data-pt="Confrontos confirmados com comparativo honesto: campos sem fonte verifi
   <div class="wrap">
 <div class="kicker" data-en="War Room Picks" data-pt="Palpites da Sala de Guerra">War Room Picks</div>
 <h2 data-en="Your picks, <em>your score</em>" data-pt="Seus palpites, <em>sua pontuação</em>">Your picks, <em>your score</em></h2>
-<p class="lede" data-en="Recreational picks only — no money, no deposits, no prizes. Scoring: correct winner 3 points, correct method 2, correct round 2 (a decision pick scores method points when the fight goes the distance). Picks and score live in your browser; a global leaderboard needs accounts and a server, which arrive only when the audience justifies the cost — we will not fake one."
-data-pt="Palpites apenas recreativos — sem dinheiro, sem depósitos, sem prêmios. Pontuação: vencedor certo 3 pontos, método certo 2, round certo 2 (palpite de decisão pontua o método quando a luta vai até o fim). Palpites e pontuação vivem no seu navegador; ranking global exige contas e servidor, que chegam só quando a audiência justificar o custo — não vamos fingir um.">Recreational picks only — no money, no deposits, no prizes. Scoring: correct winner 3 points, correct method 2, correct round 2 (a decision pick scores method points when the fight goes the distance). Picks and score live in your browser; a global leaderboard needs accounts and a server, which arrive only when the audience justifies the cost — we will not fake one.</p>
+<p class="lede" data-en="Recreational picks only — no money, no deposits, no betting. There is no prize today: a prize may only arrive in the future, if a partnership makes it possible, and we will announce it before anyone plays for it. Scoring: correct winner 3 points, correct method 2, correct round 2 (a decision pick scores method points when the fight goes the distance). Picks and score live in your browser; a global leaderboard needs accounts and a server, which arrive only when the audience justifies the cost — we will not fake one."
+data-pt="Palpites apenas recreativos — sem dinheiro, sem depósitos, sem aposta. Hoje não há prêmio: um prêmio só pode chegar no futuro, se uma parceria viabilizar, e anunciaremos antes de qualquer disputa por ele. Pontuação: vencedor certo 3 pontos, método certo 2, round certo 2 (palpite de decisão pontua o método quando a luta vai até o fim). Palpites e pontuação vivem no seu navegador; ranking global exige contas e servidor, que chegam só quando a audiência justificar o custo — não vamos fingir um.">Recreational picks only — no money, no deposits, no prizes. Scoring: correct winner 3 points, correct method 2, correct round 2 (a decision pick scores method points when the fight goes the distance). Picks and score live in your browser; a global leaderboard needs accounts and a server, which arrive only when the audience justifies the cost — we will not fake one.</p>
 <div class="grid g2" style="margin-top:22px">
 <div class="card">
 <h3 data-en="Your card" data-pt="Seu card">Your card</h3>
 <label class="note" for="nick" data-en="Nickname on this device (optional)" data-pt="Apelido neste aparelho (opcional)">Nickname on this device (optional)</label>
 <input type="text" id="nick" maxlength="30" placeholder="Strategist">
 <div id="myPicks" style="margin-top:14px"></div>
+<div class="pick-email">
+<h3 data-en="Leave your e-mail (optional)" data-pt="Deixe seu e-mail (opcional)">Leave your e-mail (optional)</h3>
+<p class="note" data-en="So we can reach you about your picks, results and — only if a future partnership creates one — a prize. No prize exists today and none is promised. In this version your e-mail is saved only in this browser, on this device; it is not sent to any server yet." data-pt="Para avisarmos sobre seus palpites, resultados e — só se uma parceria futura criar um — prêmio. Hoje não existe prêmio e nenhum é prometido. Nesta versão, seu e-mail fica salvo só neste navegador, neste aparelho; ainda não é enviado a nenhum servidor.">So we can reach you about your picks, results and — only if a future partnership creates one — a prize. No prize exists today and none is promised. In this version your e-mail is saved only in this browser, on this device; it is not sent to any server yet.</p>
+<label class="note" for="pickEmail" data-en="E-mail (optional)" data-pt="E-mail (opcional)">E-mail (optional)</label>
+<input type="email" id="pickEmail" autocomplete="email" inputmode="email" placeholder="you@example.com">
+<label class="consent"><input type="checkbox" id="pickConsent"><span data-en="I agree to be contacted by Strategos Combat about my picks and results, and about a future prize only if one is officially announced. I can remove my e-mail here at any time." data-pt="Concordo em ser contatado pela Strategos Combat sobre meus palpites e resultados, e sobre um prêmio futuro somente se ele for anunciado oficialmente. Posso remover meu e-mail aqui a qualquer momento.">I agree to be contacted by Strategos Combat about my picks and results, and about a future prize only if one is officially announced. I can remove my e-mail here at any time.</span></label>
+<div class="pickrow">
+<button class="btn" id="saveEmail" data-en="Save e-mail on this device" data-pt="Salvar e-mail neste aparelho">Save e-mail on this device</button>
+<button class="btn ghost" id="removeEmail" data-en="Remove e-mail" data-pt="Remover e-mail">Remove e-mail</button>
+</div>
+<p class="note" id="emailStatus" role="status"></p>
+</div>
+
 <div class="pickrow">
 <button class="btn ghost" id="shareCard" data-en="Share my card" data-pt="Compartilhar meu card">Share my card</button>
 <button class="btn ghost" id="clearPicks" data-en="Clear picks" data-pt="Limpar palpites">Clear picks</button>
@@ -1014,7 +1063,7 @@ var FAQ = [
  {q:{en:"Why original avatars instead of fighter photos?",pt:"Por que avatares originais em vez de fotos dos lutadores?"},
   a:{en:"We never copy or host protected photography. Fighter media on matchup cards is embedded from official UFC Instagram posts; the circular matchup avatars are original Strategos art (initials, country colors and style marks), never a simulated portrait.",pt:"Nunca copiamos nem hospedamos fotografia protegida. A mídia dos lutadores nos cards é embed de posts oficiais do Instagram do UFC; os avatares circulares dos confrontos são arte original Strategos (iniciais, cores do país e marcas de estilo), nunca retrato simulado."}},
  {q:{en:"Where do my polls, picks and comments go?",pt:"Para onde vão minhas enquetes, palpites e comentários?"},
-  a:{en:"Nowhere — they are stored only in your browser (localStorage) in this version. A global leaderboard and public comments need accounts, moderation and a server; they arrive only when audience justifies the cost, and we will announce it clearly.",pt:"Para lugar nenhum — ficam só no seu navegador (localStorage) nesta versão. Ranking global e comentários públicos exigem contas, moderação e servidor; chegam só quando a audiência justificar o custo, e anunciaremos com clareza."}},
+  a:{en:"Nowhere — they are stored only in your browser (localStorage) in this version — including the optional e-mail, which is saved only with your consent and is not sent to a server yet. A global leaderboard and public comments need accounts, moderation and a server; they arrive only when audience justifies the cost, and we will announce it clearly.",pt:"Para lugar nenhum — ficam só no seu navegador (localStorage) nesta versão — inclusive o e-mail opcional, salvo só com seu consentimento e ainda não enviado a servidor. Ranking global e comentários públicos exigem contas, moderação e servidor; chegam só quando a audiência justificar o custo, e anunciaremos com clareza."}},
  {q:{en:"Is the assistant a real AI connected to the internet?",pt:"O assistente é uma IA real conectada à internet?"},
   a:{en:"It is a guided assistant that answers only from this site's verified data, with sources, entirely in your browser. We evaluated external AI integrations; none is connected today, so nothing you type leaves your device and no answer is invented.",pt:"É um assistente guiado que responde só com os dados verificados deste site, com fontes, inteiramente no seu navegador. Avaliamos integrações externas de IA; nenhuma está conectada hoje, então nada que você digita sai do seu aparelho e nenhuma resposta é inventada."}},
  {q:{en:"How often is the site updated?",pt:"Com que frequência o site é atualizado?"},
@@ -1420,6 +1469,33 @@ function shareText(text){
   else toast(text);
 }
 
+
+/* ---------- official rankings (UFC snapshot 2027-01-01) ---------- */
+var RANKINGS = [["Flyweight", "Peso-mosca", "Joshua Van", [["Manel Kape", 0], ["Alexandre Pantoja", -1], ["Brandon Royval", 0], ["Tatsuro Taira", 0], ["Kyoji Horiguchi", 0], ["Lone’er Kavanagh", 0], ["Brandon Moreno", 1], ["Asu Almabayev", -1], ["Amir Albazi", 0], ["Ramazan Temirov", 0], ["Tim Elliott", 0], ["Steve Erceg", 0], ["Sumudaerji", -1], ["Tagir Ulanbekov", 1], ["Alex Perez", "NR"]]], ["Bantamweight", "Peso-galo", "Petr Yan", [["Merab Dvalishvili", 0], ["Sean O'Malley", 0], ["Song Yadong", 0], ["Umar Nurmagomedov", 0], ["Mario Bautista", 0], ["Cory Sandhagen", 0], ["Payton Talbott", 0], ["David Martinez", 0], ["Aiemann Zahabi", 0], ["Raul Rosas Jr.", 0], ["Marlon Vera", 0], ["Marcus McGhee", 0, 12], ["Deiveson Figueiredo", 0, 12], ["Raoni Barcelos", 0, 14], ["Bryce Mitchell", 0, 15]]], ["Featherweight", "Peso-pena", "Alexander Volkanovski", [["Movsar Evloev", 0], ["Diego Lopes", -1], ["Lerone Murphy", 0], ["Jean Silva", 0], ["Kevin Vallejos", 0], ["Aljamain Sterling", 0], ["Arnold Allen", 0], ["Yair Rodriguez", 0], ["Youssef Zalal", 0], ["Steve Garcia", 0], ["Aaron Pico", 0], ["Patricio Pitbull", 0], ["Pat Sabatini", 0], ["David Onama", 0], ["Josh Emmett", 0]]], ["Lightweight", "Peso-leve", "Justin Gaethje", [["Ilia Topuria", 0], ["Arman Tsarukyan", 0], ["Diego Lopes", "NR"], ["Charles Oliveira", -1], ["Paddy Pimblett", 0], ["Max Holloway", -2], ["Benoît Saint Denis", -1], ["Quillan Salkilld", -1], ["Mauricio Ruffy", -1], ["Salahdine Parnasse", -1], ["Mateusz Gamrot", -1], ["Tom Nolan", 0], ["Rafael Fiziev", -2], ["Dan Hooker", 0], ["Renato Moicano", -2]]], ["Welterweight", "Meio-médio", "Islam Makhachev", [["Ian Machado Garry", 0], ["Carlos Prates", 0], ["Michael Morales", 0], ["Jack Della Maddalena", 0], ["Gabriel Bonfim", 0], ["Sean Brady", 0], ["Belal Muhammad", 0], ["Leon Edwards", 0], ["Mike Malott", 0], ["Kamaru Usman", 0], ["Uroš Medić", 0], ["Yaroslav Amosov", 0], ["Joaquin Buckley", 0], ["Kevin Holland", 0], ["Daniel Rodriguez", 0]]], ["Middleweight", "Peso-médio", "Sean Strickland", [["Khamzat Chimaev", 0], ["Dricus Du Plessis", 0], ["Nassourdine Imavov", 0], ["Brendan Allen", 0], ["Caio Borralho", 0], ["Joe Pyfer", 0], ["Gregory Rodrigues", 0], ["Anthony Hernandez", 0], ["Christian Leroy Duncan", 0], ["Roman Kopylov", 0], ["Ikram Aliskerov", 0], ["Abus Magomedov", 0], ["Israel Adesanya", 0], ["Bo Nickal", 0], ["Shara Magomedov", 0]]], ["Light Heavyweight", "Meio-pesado", "Carlos Ulberg", [["Magomed Ankalaev", 0], ["Navajo Stirling", 0], ["Jiří Procházka", 0], ["Alex Pereira", 0], ["Khalil Rountree Jr.", 0], ["Dominick Reyes", 0], ["Paulo Costa", 0], ["Bogdan Guskov", 0], ["Azamat Murzakanov", 0], ["Robert Whittaker", 0], ["Jan Błachowicz", 0], ["Abdul Rakhman Yakhyaev", 0], ["Alonzo Menifield", 0], ["Reinier de Ridder", 0], ["Nikita Krylov", 0]]], ["Heavyweight", "Peso-pesado", "Ciryl Gane", [["Tom Aspinall", 0], ["Alexander Volkov", 0], ["Alex Pereira", "NR"], ["Josh Hokit", 0], ["Sergei Pavlovich", -2], ["Curtis Blaydes", -1], ["Johnny Walker", -1], ["Rizvan Kuniev", -1], ["Waldo Cortes Acosta", -1], ["Vitor Petrino", -1], ["Serghei Spivac", -1], ["Ante Delija", -1], ["Valter Walker", -1], ["Tyrell Fortune", -1], ["Derrick Lewis", -1]]], ["Women's Strawweight", "Palha feminino", "Mackenzie Dern", [["Zhang Weili", 0], ["Tatiana Suarez", 0], ["Denise Gomes", 0], ["Gillian Robertson", 0], ["Fatima Kline", 0], ["Yan Xiaonan", 0], ["Loopy Godinez", 0], ["Alexia Thainara", 0], ["Tabatha Ricci", 0], ["Amanda Lemos", 0], ["Jéssica Andrade", 0], ["Piera Rodriguez", 1], ["Amanda Ribas", -1], ["Angela Hill", 0], ["Mizuki", 0]]], ["Women's Flyweight", "Mosca feminino", "Natalia Silva", [["Valentina Shevchenko", 0], ["Alexa Grasso", 0], ["Manon Fiorot", 0], ["Jasmine Jasudavicius", 0], ["Erin Blanchfield", 0], ["Rose Namajunas", 0], ["Maycee Barber", 0], ["Wang Cong", 0], ["Tracy Cortez", 0], ["Miranda Maverick", 0], ["Karine Silva", 0], ["Casey O'Neill", 0], ["Eduarda Moura", 0], ["Regina Tarin", 0], ["Gabriella Fernandes", 0]]], ["Women's Bantamweight", "Galo feminino", "Kayla Harrison", [["Amanda Nunes", 0], ["Joselyne Edwards", 0], ["Julianna Peña", -1], ["Ailin Perez", 0], ["Luana Santos", 0], ["Yana Santos", 0], ["Bia Mesquita", 0], ["Michelle Montague", 3], ["Raquel Pennington", -1], ["Karol Rosa", 0], ["Jacqueline Cavalcanti", -2], ["Nora Cornolle", 0], ["Alice Pereira", 0], ["Chelsea Chandler", 0], ["Melissa Croden", 0]]]];
+var rankDiv = 4;
+function initials(name){ var p=name.replace(/[^\p{L} ]/gu,"").trim().split(/\s+/); return ((p[0]||"")[0]||"")+((p[p.length-1]||"")[0]||""); }
+function moveHTML(m){
+  if(m==="NR") return '<span class="rank-move up" title="Newly ranked">NR</span>';
+  if(typeof m==="number" && m>0) return '<span class="rank-move up">▲ '+m+'</span>';
+  if(typeof m==="number" && m<0) return '<span class="rank-move down">▼ '+Math.abs(m)+'</span>';
+  return '<span class="rank-move flat">—</span>';
+}
+function renderRankings(){
+  var tabs=document.getElementById("rankTabs"), panel=document.getElementById("rankPanel");
+  if(!tabs||!panel) return;
+  tabs.innerHTML=RANKINGS.map(function(d,i){
+    return '<button type="button" role="tab" aria-selected="'+(i===rankDiv)+'" class="'+(i===rankDiv?"on":"")+'" data-div="'+i+'">'+esc(LANG==="pt"?d[1]:d[0])+'</button>';
+  }).join("");
+  tabs.querySelectorAll("[data-div]").forEach(function(b){ b.onclick=function(){ rankDiv=+b.dataset.div; renderRankings(); }; });
+  var d=RANKINGS[rankDiv];
+  var champLabel = LANG==="pt"?"Campeão(ã)":"Champion";
+  var rows=d[3].map(function(r,i){
+    var pos=r[2]||(i+1);
+    return '<div class="rank-row"><div class="rank-pos">'+pos+'</div><div class="rank-ava" aria-hidden="true">'+esc(initials(r[0]))+'</div><div class="rank-name">'+esc(r[0])+'</div>'+moveHTML(r[1])+'</div>';
+  }).join("");
+  panel.innerHTML='<div class="champ-card"><div class="champ-ava" aria-hidden="true">'+esc(initials(d[2]))+'</div><div><div class="kicker" style="margin:0">★ '+champLabel+' · '+esc(LANG==="pt"?d[1]:d[0])+'</div><h3>'+esc(d[2])+'</h3><div class="note">'+(LANG==="pt"?"Retrato oficial do UFC · 01/01/2027":"Official UFC snapshot · Jan 1, 2027")+'</div></div></div><div class="rank-list">'+rows+'</div>';
+}
+
 /* ---------- picks & local ranking ---------- */
 function pickLabel(f,p){
   var w = p.winner==="a"?f.a:f.b;
@@ -1446,6 +1522,7 @@ function renderPicks(){
         " · "+potential(picks[f.id])+" "+u("potential")+" · "+u("awaitingResults")+"</p></div>";
     }).join("");
   }
+  if(window.__scShowEmail) window.__scShowEmail();
   var nick=(store("sc_nick")||"").trim();
   var totalPot=ids.reduce(function(s,id){return s+potential(picks[id]);},0);
   document.getElementById("rankBox").innerHTML =
@@ -1619,7 +1696,7 @@ function renderFaq(){
   });
 }
 var calMonth="all", artPillar="all";
-function renderAll(){ renderNews(); renderFights(); renderCal(calMonth); renderWeek(); renderArticles(artPillar); renderPillars(); renderFaq(); renderPicks(); renderAssistant(); renderComments(); }
+function renderAll(){ renderRankings(); renderNews(); renderFights(); renderCal(calMonth); renderWeek(); renderArticles(artPillar); renderPillars(); renderFaq(); renderPicks(); renderAssistant(); renderComments(); }
 
 /* ---------- language ---------- */
 function setLang(l){
@@ -1694,6 +1771,29 @@ if("IntersectionObserver" in window){
 
 var nickEl=document.getElementById("nick");
 nickEl.value=store("sc_nick")||"";
+
+(function(){
+  var em=document.getElementById("pickEmail"), cs=document.getElementById("pickConsent"), st=document.getElementById("emailStatus");
+  if(!em) return;
+  function show(){
+    var saved=store("sc_pick_email");
+    if(saved && saved.email){ em.value=saved.email; cs.checked=!!saved.consent;
+      st.textContent = LANG==="pt" ? "E-mail salvo neste aparelho com seu consentimento. Ainda não enviado a servidor." : "E-mail saved on this device with your consent. Not sent to a server yet.";
+    } else { st.textContent=""; }
+  }
+  document.getElementById("saveEmail").onclick=function(){
+    var v=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ st.textContent=LANG==="pt"?"Digite um e-mail válido ou deixe em branco — ele é opcional.":"Enter a valid e-mail or leave it blank — it is optional."; return; }
+    if(!cs.checked){ st.textContent=LANG==="pt"?"Marque o consentimento para salvar o e-mail. Sem consentimento, nada é salvo.":"Tick the consent box to save your e-mail. Without consent, nothing is saved."; return; }
+    store("sc_pick_email",{email:v,consent:true,at:new Date().toISOString()}); show(); toast(LANG==="pt"?"E-mail salvo neste aparelho ✓":"E-mail saved on this device ✓");
+  };
+  document.getElementById("removeEmail").onclick=function(){
+    try{ localStorage.removeItem("sc_pick_email"); }catch(e){}
+    em.value=""; cs.checked=false; st.textContent=LANG==="pt"?"E-mail removido deste aparelho.":"E-mail removed from this device.";
+  };
+  window.__scShowEmail=show; show();
+})();
+
 nickEl.oninput=function(){ store("sc_nick",nickEl.value); renderPicks(); };
 document.getElementById("clearPicks").onclick=function(){ store("sc_picks",{}); renderFights(); renderPicks(); toast(u("cleared")); };
 document.getElementById("shareCard").onclick=function(){
